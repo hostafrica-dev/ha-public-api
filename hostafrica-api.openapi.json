@@ -573,6 +573,144 @@
                 ]
             }
         },
+        "/dns/create-zone": {
+            "post": {
+                "description": "Creates a DNS zone for an owned domain. Prefer list-dns-create-candidates first. domain_id and zone_ip are required. Also send service_id from hosting_id when the domain has linked hosting or backend will be directadmin. Optional type/relid select the DNS package (relid from create-candidates); otherwise upstream picks the first eligible package. Do not send zone_id — the zone does not exist yet.",
+                "operationId": "CreateDnsZone",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateDnsZoneRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "CreateDnsZone 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CreateDnsZoneResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "DNS"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
         "/dns/delete-rdns-record": {
             "post": {
                 "description": "Deletes a PTR (rDNS) record owned by the authenticated client",
@@ -839,6 +977,275 @@
                         "color": "#5aa7fa",
                         "position": "before"
                     }
+                ]
+            }
+        },
+        "/dns/delete-zone": {
+            "post": {
+                "description": "Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present. DirectAdmin rows with null zone_id are not supported by upstream deletezone.",
+                "operationId": "DeleteDnsZone",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteDnsZoneRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "DeleteDnsZone 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteDnsZoneResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "DNS"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/dns/edit-rdns-record": {
+            "post": {
+                "description": "Updates the hostname and optional TTL of a PTR (rDNS) record owned by the authenticated client. The record_id remains valid after the call.",
+                "operationId": "EditRdnsRecord",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EditRdnsRecordRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "EditRdnsRecord 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EditRdnsRecordResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "DNS"
                 ]
             }
         },
@@ -1349,7 +1756,7 @@
         },
         "/dns/list-zones": {
             "post": {
-                "description": "Lists DNS zones belonging to the authenticated client.",
+                "description": "Lists DNS zones belonging to the authenticated client. Use each row's ids on later calls: domain_id preferred; zone_id for dns_manager record/zone mutations; hosting_id as service_id when domain_id is null (hosting-only zone).",
                 "operationId": "ListDnsZones",
                 "responses": {
                     "200": {
@@ -1465,9 +1872,295 @@
                 ]
             }
         },
+        "/domain/add-dnssec-record": {
+            "post": {
+                "description": "Adds a DNSSEC DS record for an owned domain on supported registrars.",
+                "operationId": "AddDnssecRecord",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddDnssecRecordRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "AddDnssecRecord 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AddDnssecRecordResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/add-redirect": {
+            "post": {
+                "description": "Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details.",
+                "operationId": "AddDomainRedirect",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddDomainRedirectRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "AddDomainRedirect 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AddDomainRedirectResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "InvalidStateError 409 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvalidStateErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
         "/domain/check-availability": {
             "post": {
-                "description": "Checks domain name availability for a single domain or a comma-separated batch. Exactly one of domain or domains must be provided. Returns pricing, suggestions, and register_url scoped to the requested currency.",
+                "description": "Use to check availability/pricing for known domain names. Pass exactly one of domain or domains (comma-separated, max 20); API rejects both omitted or both set. Optional currency (default ZAR). Returns availability, prices, and an external register_url. Prefer suggest_domains for name ideas.",
                 "operationId": "CheckDomainAvailability",
                 "requestBody": {
                     "content": {
@@ -1515,6 +2208,420 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/delete-dnssec-record": {
+            "post": {
+                "description": "Removes a DNSSEC DS record from an owned domain on supported registrars.",
+                "operationId": "DeleteDnssecRecord",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteDnssecRecordRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "DeleteDnssecRecord 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteDnssecRecordResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/delete-private-nameserver": {
+            "post": {
+                "description": "Deletes a private/child nameserver glue host for an owned domain.",
+                "operationId": "DeletePrivateNameserver",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeletePrivateNameserverRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "DeletePrivateNameserver 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeletePrivateNameserverResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/delete-redirect": {
+            "post": {
+                "description": "Removes redirect configuration for an owned domain from the redirector service. DNS records and zones are not modified.",
+                "operationId": "DeleteDomainRedirect",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteDomainRedirectRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "DeleteDomainRedirect 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteDomainRedirectResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
                                 }
                             }
                         }
@@ -1751,6 +2858,144 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/GetDomainContactsResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/get-redirect-details": {
+            "post": {
+                "description": "Retrieves redirect configuration and DNS readiness flags for an owned domain.",
+                "operationId": "GetDomainRedirectDetails",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GetDomainRedirectDetailsRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "GetDomainRedirectDetails 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GetDomainRedirectDetailsResponseContent"
                                 }
                             }
                         }
@@ -2242,6 +3487,400 @@
                 ]
             }
         },
+        "/domain/list-redirects": {
+            "post": {
+                "description": "Lists configured domain redirects for the authenticated client.",
+                "operationId": "ListDomainRedirects",
+                "responses": {
+                    "200": {
+                        "description": "ListDomainRedirects 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ListDomainRedirectsResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/modify-private-nameserver": {
+            "post": {
+                "description": "Modifies a private/child nameserver. Provide at least one of new_nameserver or new_ip_address. Some registrars (COZA/COCCA) require new_ip_address and reject hostname changes.",
+                "operationId": "ModifyPrivateNameserver",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ModifyPrivateNameserverRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "ModifyPrivateNameserver 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ModifyPrivateNameserverResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/register-private-nameserver": {
+            "post": {
+                "description": "Registers a private/child nameserver (glue host) under an owned domain. Requires available_features.private_nameservers on get-domain. Distinct from update-nameservers.",
+                "operationId": "RegisterPrivateNameserver",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterPrivateNameserverRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "RegisterPrivateNameserver 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RegisterPrivateNameserverResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
         "/domain/save-domain-required-data": {
             "post": {
                 "description": "Saves additional registrar field values for a pending domain. Keys must match additionalFields[].name from list-domains-requiring-data.",
@@ -2382,7 +4021,7 @@
         },
         "/domain/suggest": {
             "post": {
-                "description": "Generates AI-powered domain name suggestions from a natural-language description. Returns suggested domains with availability status and pricing.",
+                "description": "Use for domain name ideas from a description. For specific domains, use check_domain_availability.",
                 "operationId": "SuggestDomains",
                 "requestBody": {
                     "content": {
@@ -2667,6 +4306,144 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/UpdateDomainSettingsResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "BadRequestError 400 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BadRequestErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "UnauthorizedError 401 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UnauthorizedErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "ForbiddenError 403 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ForbiddenErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "ResourceNotFoundError 404 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResourceNotFoundErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "ValidationError 422 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "TooManyRequestsError 429 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TooManyRequestsErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "InternalServiceError 500 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InternalServiceErrorResponseContent"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "ServiceUnavailableError 503 response",
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Number of seconds to wait before retrying",
+                                "schema": {
+                                    "type": "integer",
+                                    "description": "Number of seconds to wait before retrying",
+                                    "format": "int32"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ServiceUnavailableErrorResponseContent"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Domains"
+                ],
+                "x-badges": [
+                    {
+                        "name": "New",
+                        "color": "#5aa7fa",
+                        "position": "before"
+                    }
+                ]
+            }
+        },
+        "/domain/update-lock-status": {
+            "post": {
+                "description": "Sets the registrar transfer lock for an owned domain. When the account has 2FA enabled, upstream may return 403 until two_fa_code (or two_fa_backup) is supplied.",
+                "operationId": "UpdateDomainLockStatus",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDomainLockStatusRequestContent"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "UpdateDomainLockStatus 200 response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateDomainLockStatusResponseContent"
                                 }
                             }
                         }
@@ -9501,7 +11278,7 @@
                     },
                     "service_id": {
                         "type": "integer",
-                        "description": "Optional WHMCS hosting service id from list-dns-zones hosting_id. Not forwarded on DirectAdmin mutations.",
+                        "description": "WHMCS hosting service id — pass list-dns-zones hosting_id. Use when domain_id is null (hosting-only). Not forwarded on DirectAdmin record mutations.",
                         "format": "int32"
                     },
                     "backend": {
@@ -9523,6 +11300,130 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/DnsRecordMutationData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "AddDnssecRecordRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "key_tag": {
+                        "type": "integer",
+                        "maximum": 65535,
+                        "minimum": 0,
+                        "description": "DNSSEC key tag (0-65535)",
+                        "format": "int32"
+                    },
+                    "alg": {
+                        "type": "integer",
+                        "maximum": 255,
+                        "minimum": 1,
+                        "description": "DNSSEC algorithm (1-255)",
+                        "format": "int32"
+                    },
+                    "digest_type": {
+                        "type": "integer",
+                        "maximum": 255,
+                        "minimum": 1,
+                        "description": "DNSSEC digest type (1-255)",
+                        "format": "int32"
+                    },
+                    "digest": {
+                        "type": "string",
+                        "description": "Hex digest; spaces are stripped upstream"
+                    }
+                },
+                "required": [
+                    "alg",
+                    "digest",
+                    "digest_type",
+                    "domain_id",
+                    "key_tag"
+                ]
+            },
+            "AddDnssecRecordResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DnssecMutationData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "AddDomainRedirectData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain name when returned by upstream"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Redirect target URL when returned by upstream"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Redirect type when returned by upstream (e.g. 301, 302)"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "AddDomainRedirectRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Redirect target URL (absolute http(s) URL)"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Redirect type: 301, 302, permanent, or temporary"
+                    },
+                    "address": {
+                        "type": "string",
+                        "description": "Optional redirector address override (passed through when present)"
+                    },
+                    "override": {
+                        "type": "boolean",
+                        "description": "When true, force-replace conflicting @/www A records that do not point at the redirector"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "type",
+                    "url"
+                ]
+            },
+            "AddDomainRedirectResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/AddDomainRedirectData"
                     }
                 },
                 "required": [
@@ -10030,15 +11931,15 @@
                 "properties": {
                     "domain": {
                         "type": "string",
-                        "description": "A single domain name to look up, e.g. \"example.co.za\". Required unless domains is provided."
+                        "description": "Optional single FQDN. Use instead of domains."
                     },
                     "domains": {
                         "type": "string",
-                        "description": "Comma-separated list of domain names for a batch check. Required unless domain is provided."
+                        "description": "Optional comma-separated FQDNs (1–20). Use instead of domain."
                     },
                     "currency": {
                         "type": "string",
-                        "description": "Currency for pricing. Accepts ISO code, symbol, country name, or numeric ID. Defaults to ZAR."
+                        "description": "Optional; default ZAR. Preferred: ZAR, USD, NGN, KES, GHS, EUR, EGP."
                     }
                 }
             },
@@ -10164,6 +12065,62 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/VpsSimpleActionResponseData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "CreateDnsZoneRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "zone_ip": {
+                        "type": "string",
+                        "description": "Apex A record IPv4 for the new zone. Required by DNS Manager create."
+                    },
+                    "domain_name": {
+                        "type": "string",
+                        "description": "Zone domain name (FQDN). Optional; upstream resolves from domain_id when omitted."
+                    },
+                    "service_id": {
+                        "type": "integer",
+                        "description": "WHMCS hosting service id — pass list-dns-zones / create-candidates hosting_id (or relid for HOSTING) as service_id. Helps DirectAdmin create routing when hosting is linked.",
+                        "format": "int32"
+                    },
+                    "type": {
+                        "type": "integer",
+                        "description": "Zone type from list-dns-create-candidates: 0=OTHER, 1=DOMAIN, 2=HOSTING, 3=ADDON. Optional; upstream defaults from eligible packages.",
+                        "format": "int32"
+                    },
+                    "relid": {
+                        "type": "integer",
+                        "description": "Related service id matching the zone type (from list-dns-create-candidates relid). Optional with type; for HOSTING/ADDON often the same value sent as service_id.",
+                        "format": "int32"
+                    },
+                    "template_id": {
+                        "type": "integer",
+                        "description": "Optional DNS template id to apply after zone creation",
+                        "format": "int32"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "zone_ip"
+                ]
+            },
+            "CreateDnsZoneResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DnsZoneMutationData"
                     }
                 },
                 "required": [
@@ -10961,7 +12918,7 @@
                     },
                     "service_id": {
                         "type": "integer",
-                        "description": "Optional WHMCS hosting service id from list-dns-zones hosting_id. Not forwarded on DirectAdmin mutations.",
+                        "description": "WHMCS hosting service id — pass list-dns-zones hosting_id. Use when domain_id is null (hosting-only). Not forwarded on DirectAdmin record mutations.",
                         "format": "int32"
                     },
                     "backend": {
@@ -10983,6 +12940,144 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/DnsRecordMutationData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "DeleteDnsZoneRequestContent": {
+                "type": "object",
+                "properties": {
+                    "zone_id": {
+                        "type": "string",
+                        "description": "DNS Manager zone id from list-dns-zones. Required by upstream deletezone."
+                    },
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Optional domain id from list-dns-zones when available."
+                    },
+                    "service_id": {
+                        "type": "integer",
+                        "description": "Optional hosting service id (list-dns-zones hosting_id) when available.",
+                        "format": "int32"
+                    }
+                },
+                "required": [
+                    "zone_id"
+                ]
+            },
+            "DeleteDnsZoneResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DnsZoneMutationData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "DeleteDnssecRecordRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "key_tag": {
+                        "type": "integer",
+                        "maximum": 65535,
+                        "minimum": 0,
+                        "description": "DNSSEC key tag (0-65535)",
+                        "format": "int32"
+                    },
+                    "alg": {
+                        "type": "integer",
+                        "maximum": 255,
+                        "minimum": 1,
+                        "description": "DNSSEC algorithm (1-255)",
+                        "format": "int32"
+                    },
+                    "digest_type": {
+                        "type": "integer",
+                        "maximum": 255,
+                        "minimum": 1,
+                        "description": "DNSSEC digest type (1-255)",
+                        "format": "int32"
+                    },
+                    "digest": {
+                        "type": "string",
+                        "description": "Hex digest identifying the DS record to remove"
+                    }
+                },
+                "required": [
+                    "alg",
+                    "digest",
+                    "digest_type",
+                    "domain_id",
+                    "key_tag"
+                ]
+            },
+            "DeleteDnssecRecordResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DnssecMutationData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "DeleteDomainRedirectData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "deleted": {
+                        "type": "boolean",
+                        "description": "True when upstream confirmed deletion"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain name when returned by upstream"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "DeleteDomainRedirectRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    }
+                },
+                "required": [
+                    "domain_id"
+                ]
+            },
+            "DeleteDomainRedirectResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/DeleteDomainRedirectData"
                     }
                 },
                 "required": [
@@ -11082,6 +13177,38 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/VpsSimpleActionResponseData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "DeletePrivateNameserverRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "nameserver": {
+                        "type": "string",
+                        "description": "Child nameserver hostname to delete"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "nameserver"
+                ]
+            },
+            "DeletePrivateNameserverResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/PrivateNameserverMutationData"
                     }
                 },
                 "required": [
@@ -11326,19 +13453,19 @@
                 "properties": {
                     "zone_id": {
                         "type": "string",
-                        "description": "DNS zone identifier"
+                        "description": "DNS Manager zone id (or DirectAdmin index id). Required for dns_manager record mutations and delete-zone. Often null on DirectAdmin — use domain_id (+ service_id from hosting_id) instead."
                     },
                     "domain_id": {
                         "type": "string",
-                        "description": "Domain service id when the zone is tied to a domain"
+                        "description": "Domain id. Preferred identity when present; required for DirectAdmin get-zone/record/delete-zone when the row is a registered domain."
                     },
                     "domain_name": {
                         "type": "string",
-                        "description": "Zone domain name (FQDN)"
+                        "description": "Zone domain name (FQDN). Send as domain_name on manage POSTs."
                     },
                     "hosting_id": {
                         "type": "integer",
-                        "description": "Linked hosting service id; omitted when no hosting is linked",
+                        "description": "Hosting service id. Pass as service_id on create-zone/delete-zone (and record mutations when needed) when domain_id is null, or to help DirectAdmin routing.",
                         "format": "int32"
                     },
                     "type": {
@@ -11348,7 +13475,7 @@
                     },
                     "type_key": {
                         "type": "string",
-                        "description": "Zone type key (e.g. other, domain, hosting, addon)"
+                        "description": "Zone type key (e.g. other, domain, hosting, addon). Indicates which id fields are populated; does not change URLs."
                     },
                     "package_name": {
                         "type": "string",
@@ -11367,6 +13494,52 @@
                 },
                 "required": [
                     "has_dns_manager_zone"
+                ]
+            },
+            "DnsZoneMutationData": {
+                "type": "object",
+                "description": "Result of create-dns-zone or delete-dns-zone",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Status message indicating the result"
+                    },
+                    "zone_id": {
+                        "type": "string",
+                        "description": "DNS zone identifier when returned by upstream"
+                    },
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id when returned by upstream"
+                    },
+                    "domain_name": {
+                        "type": "string",
+                        "description": "Zone domain name (FQDN) when returned by upstream"
+                    },
+                    "backend": {
+                        "$ref": "#/components/schemas/DnsBackend"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "DnssecMutationData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "records": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DnssecRecordInfo"
+                        },
+                        "description": "DNSSEC DS records after mutation when returned by upstream"
+                    }
+                },
+                "required": [
+                    "message"
                 ]
             },
             "DnssecRecordInfo": {
@@ -11960,6 +14133,80 @@
                     "price"
                 ]
             },
+            "DomainRedirectConflictingRecord": {
+                "type": "object",
+                "description": "Conflicting A record that blocks redirect setup without override=true",
+                "properties": {
+                    "line": {
+                        "type": "integer",
+                        "description": "Zone line / record id when present",
+                        "format": "int32"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Record name (e.g. @, www, or FQDN)"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Record type (typically A)"
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "Record IP value when present"
+                    }
+                }
+            },
+            "DomainRedirectDnsStatus": {
+                "type": "object",
+                "description": "DNS readiness flags for domain redirect setup",
+                "properties": {
+                    "zone_missing": {
+                        "type": "boolean",
+                        "description": "True when the domain has no DNS zone yet"
+                    },
+                    "has_a_record": {
+                        "type": "boolean",
+                        "description": "True when @ and www A records point at the redirector"
+                    },
+                    "override_required": {
+                        "type": "boolean",
+                        "description": "True when conflicting @/www A records require override=true on add-redirect"
+                    },
+                    "conflicting_records": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DomainRedirectConflictingRecord"
+                        },
+                        "description": "Conflicting A records that would be replaced when override=true"
+                    }
+                }
+            },
+            "DomainRedirectInfo": {
+                "type": "object",
+                "description": "A configured domain HTTP redirect",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain name"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Redirect target URL"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Redirect type (e.g. 301, 302, permanent, temporary)"
+                    },
+                    "address": {
+                        "type": "string",
+                        "description": "Optional redirector address override"
+                    }
+                }
+            },
             "DomainRequiredFields": {
                 "type": "object",
                 "additionalProperties": {
@@ -12172,7 +14419,7 @@
                     },
                     "service_id": {
                         "type": "integer",
-                        "description": "Optional WHMCS hosting service id from list-dns-zones hosting_id. Not forwarded on DirectAdmin mutations.",
+                        "description": "WHMCS hosting service id — pass list-dns-zones hosting_id. Use when domain_id is null (hosting-only). Not forwarded on DirectAdmin record mutations.",
                         "format": "int32"
                     },
                     "backend": {
@@ -12199,6 +14446,59 @@
                 "required": [
                     "data",
                     "status"
+                ]
+            },
+            "EditRdnsRecordRequestContent": {
+                "type": "object",
+                "properties": {
+                    "record_id": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "ID of the PTR record to update",
+                        "format": "int32"
+                    },
+                    "hostname": {
+                        "type": "string",
+                        "description": "Updated PTR target hostname"
+                    },
+                    "ttl": {
+                        "type": "integer",
+                        "maximum": 86400,
+                        "minimum": 30,
+                        "description": "Time-to-live in seconds. When omitted, upstream keeps the existing TTL; clamped to [30, 86400] when set",
+                        "format": "int32"
+                    }
+                },
+                "required": [
+                    "hostname",
+                    "record_id"
+                ]
+            },
+            "EditRdnsRecordResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/EditRdnsRecordResponseData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "EditRdnsRecordResponseData": {
+                "type": "object",
+                "description": "Response data for the edit-rdns-record operation",
+                "properties": {
+                    "record": {
+                        "$ref": "#/components/schemas/RdnsRecord"
+                    }
+                },
+                "required": [
+                    "record"
                 ]
             },
             "EmptyData": {
@@ -12605,6 +14905,67 @@
                 "required": [
                     "domain",
                     "message"
+                ]
+            },
+            "GetDomainRedirectDetailsData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain name"
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "Redirect target URL when configured"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Redirect type when configured"
+                    },
+                    "address": {
+                        "type": "string",
+                        "description": "Optional redirector address override"
+                    },
+                    "dns": {
+                        "$ref": "#/components/schemas/DomainRedirectDnsStatus"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "GetDomainRedirectDetailsRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    }
+                },
+                "required": [
+                    "domain_id"
+                ]
+            },
+            "GetDomainRedirectDetailsResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/GetDomainRedirectDetailsData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
                 ]
             },
             "GetDomainRequestContent": {
@@ -13313,6 +15674,49 @@
                     "status"
                 ]
             },
+            "ListDomainRedirectsData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "redirects": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DomainRedirectInfo"
+                        }
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "description": "Pagination limit",
+                        "format": "int32"
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "description": "Pagination offset",
+                        "format": "int32"
+                    }
+                },
+                "required": [
+                    "message",
+                    "redirects"
+                ]
+            },
+            "ListDomainRedirectsResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/ListDomainRedirectsData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
             "ListDomainsData": {
                 "type": "object",
                 "description": "List domains response data",
@@ -13805,6 +16209,78 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/ListVpsServicesData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "ModifyPrivateNameserverData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Status message indicating the result"
+                    },
+                    "nameserver": {
+                        "type": "string",
+                        "description": "Existing nameserver hostname that was modified"
+                    },
+                    "new_nameserver": {
+                        "type": "string",
+                        "description": "New hostname when a rename was requested"
+                    },
+                    "old_ip_address": {
+                        "type": "string",
+                        "description": "Previous glue IP when supplied"
+                    },
+                    "new_ip_address": {
+                        "type": "string",
+                        "description": "New glue IP when supplied"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "ModifyPrivateNameserverRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "nameserver": {
+                        "type": "string",
+                        "description": "Existing child nameserver hostname to modify"
+                    },
+                    "new_nameserver": {
+                        "type": "string",
+                        "description": "New hostname; unsupported for some registrars (COZA/COCCA)"
+                    },
+                    "old_ip_address": {
+                        "type": "string",
+                        "description": "Current glue IP when the registrar requires it"
+                    },
+                    "new_ip_address": {
+                        "type": "string",
+                        "description": "New glue IPv4 or IPv6 address"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "nameserver"
+                ]
+            },
+            "ModifyPrivateNameserverResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/ModifyPrivateNameserverData"
                     }
                 },
                 "required": [
@@ -14437,6 +16913,26 @@
                     "tasks"
                 ]
             },
+            "PrivateNameserverMutationData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Status message indicating the result"
+                    },
+                    "nameserver": {
+                        "type": "string",
+                        "description": "Child nameserver hostname"
+                    },
+                    "ip_address": {
+                        "type": "string",
+                        "description": "Glue IP address when returned (register)"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
             "RdnsAvailableItem": {
                 "type": "object",
                 "description": "One service the client can manage PTRs for",
@@ -14604,6 +17100,43 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/VpsSimpleActionResponseData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "RegisterPrivateNameserverRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "nameserver": {
+                        "type": "string",
+                        "description": "Full child nameserver hostname (e.g. ns1.example.com)"
+                    },
+                    "ip_address": {
+                        "type": "string",
+                        "description": "Glue IPv4 or IPv6 address for the nameserver"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "ip_address",
+                    "nameserver"
+                ]
+            },
+            "RegisterPrivateNameserverResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/PrivateNameserverMutationData"
                     }
                 },
                 "required": [
@@ -15278,7 +17811,7 @@
                     },
                     "currency": {
                         "type": "string",
-                        "description": "Currency for pricing. Accepts ISO code, symbol, country name, or numeric ID. Defaults to ZAR."
+                        "description": "Optional; default ZAR. Preferred: ZAR, USD, NGN, KES, GHS, EUR, EGP."
                     }
                 },
                 "required": [
@@ -15421,6 +17954,70 @@
                     },
                     "data": {
                         "$ref": "#/components/schemas/UpdateDomainContactsData"
+                    }
+                },
+                "required": [
+                    "data",
+                    "status"
+                ]
+            },
+            "UpdateDomainLockStatusData": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "Status message indicating the result"
+                    },
+                    "domain": {
+                        "type": "string",
+                        "description": "Domain name (FQDN)"
+                    },
+                    "lock_status": {
+                        "type": "string",
+                        "description": "Applied lock state as reported after the update (e.g. locked, unlocked)"
+                    },
+                    "requested_status": {
+                        "type": "boolean",
+                        "description": "Boolean lock value that was requested"
+                    }
+                },
+                "required": [
+                    "message"
+                ]
+            },
+            "UpdateDomainLockStatusRequestContent": {
+                "type": "object",
+                "properties": {
+                    "domain_id": {
+                        "type": "string",
+                        "description": "Domain service id - must be sent as a string"
+                    },
+                    "lock_status": {
+                        "type": "boolean",
+                        "description": "True to lock (prevent transfer), false to unlock"
+                    },
+                    "two_fa_code": {
+                        "type": "string",
+                        "description": "OTP from email/TOTP when upstream returns 403 two-factor required; forwarded as 2fa_code"
+                    },
+                    "two_fa_backup": {
+                        "type": "string",
+                        "description": "Backup 2FA code when OTP is unavailable; forwarded as 2fa_backup"
+                    }
+                },
+                "required": [
+                    "domain_id",
+                    "lock_status"
+                ]
+            },
+            "UpdateDomainLockStatusResponseContent": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/OperationStatus"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/UpdateDomainLockStatusData"
                     }
                 },
                 "required": [
